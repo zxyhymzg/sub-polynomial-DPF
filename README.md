@@ -12,7 +12,7 @@ $$
 
 For every fixed allowed coalition, the joint distribution of its keys is identical for all $(\alpha,\beta)$. There is no computational assumption or residual failure probability. The same budget $b_k(N)$ works for all $p$ in the range. For every positive integer $n$, eventually $b_k(N)^n\le N$.
 
-[Read the bit-string theorem](DPF/BitKeys.lean) · [Start with five parties](docs/single-tree.md) · [Check the proof](Audit.lean)
+[Defense slides (PowerPoint, 26 slides)](docs/defense.pptx) · [Start with five parties](docs/single-tree.md) · [Read the bit-string theorem](DPF/BitKeys.lean) · [Check the proof](Audit.lean)
 
 ## How the construction works
 
