@@ -1,0 +1,6 @@
+name = "multiparty_dpf"
+version = "0.1.0"
+defaultTargets = ["DPF"]
+
+[[lean_lib]]
+name = "DPF"

@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.trace
+*.log
+*.tmp
+*.zip
+.DS_Store
+Thumbs.db
