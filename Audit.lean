@@ -23,10 +23,22 @@ example (d : Nat) :
               ∀ w i, B i = true → Gen v (π.fwd w) i = Gen u w i :=
   FortyNine.bitKeys d
 
+-- Fixed formulas with finite random tapes. The cost includes all parties.
+example (k : Nat) :
+    ∃ (b : Nat → Nat) (M : Nat),
+      (∀ n : Nat, ∃ N₀ : Nat, ∀ N : Nat, N₀ ≤ N → (b N)^n ≤ N) ∧
+      ∀ N p : Nat, 1 ≤ N → 1 ≤ p → p ≤ N^k →
+        DPF.Time.Bounded N p (49*p/100) (b N) (4*(max M N)^((k+2)*14)) :=
+  DPF.Time.fixedFamily k
+
 #check Direct.subpolynomial
 #check RS.subpolynomial
 #check FortyNine.family
 #check FortyNine.bitKeys
+#check DPF.Time.single
+#check DPF.Time.polynomial
+#check DPF.Time.fixedFamily
+#print DPF.Time.Bounded
 -- This separate result has an explicit AG.Tower parameter.
 #check DPF.Main.subpolynomial
 
@@ -39,6 +51,10 @@ run_cmd do
                 ``DPF.BinaryField.exists_field, ``DPF.RS.interpolate, ``DPF.RS.stage,
                 ``DPF.RS.subpolynomial, ``DPF.FortyNine.subpolynomial,
                 ``DPF.FortyNine.family, ``DPF.FortyNine.linear, ``DPF.FortyNine.bitKeys,
+                ``DPF.Time.Formula.visits, ``DPF.Time.tree, ``DPF.Time.oneHot,
+                ``DPF.Time.counts, ``DPF.Time.at_scale, ``DPF.Time.single,
+                ``DPF.Time.polynomial, ``DPF.Time.family, ``DPF.Time.RunsIn.bounded,
+                ``DPF.Time.fixedFamily,
                 ``DPF.Main.subpolynomial] do
     let axs ← collectAxioms decl
     let extra := axs.filter (fun n => !allowed.contains n)

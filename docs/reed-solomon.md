@@ -262,7 +262,7 @@ The evaluator in Section 3 enumerates $2^{rd}$ possible root addresses.
 With the chosen $r$ and $d$ this is superpolynomial in $S$. The
 [curve construction](curves.md) controls this cost by using a smaller
 field. The following alternative keeps Shamir sharing and changes the
-function at the root. It is a separate mathematical construction.
+function at the root. The [Lean time proof](runtime.md) uses the same idea with a larger alphabet and fewer digits. It counts all key generation and evaluation work given the public formulas.
 
 For each position $j$ and each letter $b\in A$, share the bit
 $[E(v)_j=b]$ as the constant term of an independent polynomial $g_{j,b}$

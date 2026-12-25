@@ -16,7 +16,7 @@ def threshold (p : Nat) : Nat := 49 * p / 100
 /-- A uniform upper bound on the number of bits held by any one party. -/
 def keyBits (d N : Nat) : Nat := Main.limit (N^(d+2)) 1
 
-private theorem gap {p S : Nat} (hp : 0 < p) (hS : 99 ≤ Size.U S) :
+theorem gap {p S : Nat} (hp : 0 < p) (hS : 99 ≤ Size.U S) :
     2 * threshold p < p ∧
     2 * p ≤ (Size.U S + 1)^1 * (p - 2 * threshold p) := by
   unfold threshold
